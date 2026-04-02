@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Issues - Giyani Service Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .nav {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .user-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .issue-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .issue-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .issue-type {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .status-PENDING {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-IN_PROGRESS {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .status-RESOLVED {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .issue-details {
+            margin: 15px 0;
+        }
+        
+        .issue-details p {
+            margin: 8px 0;
+            color: #4a5568;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .date {
+            color: #a0aec0;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .btn-delete {
+            background: linear-gradient(135deg, #f56565 0%, #ed64a6 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 101, 101, 0.3);
+        }
+        
+        .btn-report {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-report:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .empty-state {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .empty-state i {
+            font-size: 4em;
+            color: #cbd5e0;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #718096;
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            padding: 15px;
+            background: #48bb78;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .issue-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i> Giyani Service Portal
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+                <a href="{% url 'report_issue' %}"><i class="fas fa-plus-circle"></i> Report</a>
+                <a href="{% url 'track_issues' %}"><i class="fas fa-chart-line"></i> Track</a>
+                <span class="user-info"><i class="fas fa-user"></i> {{ user.username }}</span>
+                <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+        
+        <div class="page-header">
+            <h1><i class="fas fa-chart-line"></i> My Reports</h1>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">
+                    <i class="fas fa-check-circle"></i> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {% if issues %}
+            {% for issue in issues %}
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <span class="issue-type">
+                            {% if issue.issue_type == 'WATER' %}💧{% endif %}
+                            {% if issue.issue_type == 'ELECTRICITY' %}⚡{% endif %}
+                            {% if issue.issue_type == 'POTHOLES' %}🕳️{% endif %}
+                            {% if issue.issue_type == 'WASTE' %}🗑️{% endif %}
+                            {{ issue.get_issue_type_display }}
+                        </span>
+                        <span class="status status-{{ issue.status }}">
+                            {{ issue.get_status_display }}
+                        </span>
+                    </div>
+                    
+                    <div class="issue-details">
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> {{ issue.location }}</p>
+                        <p><i class="fas fa-align-left"></i> <strong>Description:</strong> {{ issue.description }}</p>
+                        {% if issue.image %}
+                            <p><i class="fas fa-camera"></i> <strong>Photo:</strong> 
+                                <a href="{{ issue.image.url }}" target="_blank" style="color: #667eea;">View Photo</a>
+                            </p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: {{ issue.progress_width }};">
+                        </div>
+                    </div>
+                    
+                    <div class="date">
+                        <i class="fas fa-calendar-alt"></i> Reported: {{ issue.created_at|date:"F j, Y, H:i" }}
+                        {% if issue.status == 'RESOLVED' %}
+                            <br><i class="fas fa-check-circle" style="color: #48bb78;"></i> Resolved on {{ issue.updated_at|date:"F j, Y, H:i" }}
+                        {% endif %}
+                    </div>
+                    
+                    <form method="post" action="{% url 'delete_issue' issue.id %}" style="display: inline;" onsubmit="return confirm('Delete this report? This action cannot be undone.');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete">
+                            <i class="fas fa-trash-alt"></i> Delete Report
+                        </button>
+                    </form>
+                </div>
+            {% endfor %}
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="{% url 'report_issue' %}" class="btn-report">
+                    <i class="fas fa-plus-circle"></i> Report Another Issue
+                </a>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Reports Yet</h3>
+                <p>You haven't reported any issues. Be the first to report a problem in your community!</p>
+                <a href="{% url 'report_issue' %}" class="btn-report">
+                    <i class="fas fa-pen"></i> Report Your First Issue
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Giyani Municipality</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+        }
+        
+        /* Admin Navigation */
+        .admin-nav {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .logo i { font-size: 24px; }
+        .logo span { font-size: 18px; font-weight: 600; }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover { background: rgba(255,255,255,0.2); }
+        
+        .admin-badge {
+            background: #ffc107;
+            color: #1e3c72;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        /* Container */
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px; }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover { transform: translateY(-5px); }
+        
+        .stat-number { font-size: 2em; font-weight: 800; color: #1e3c72; }
+        .stat-label { color: #666; margin-top: 5px; }
+        
+        /* Issues Table */
+        .issues-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active { background: #1e3c72; color: white; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th { background: #f8f9fa; font-weight: 600; color: #1e3c72; }
+        tr:hover { background: #f8f9fa; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-PENDING { background: #ffc107; color: #333; }
+        .status-IN_PROGRESS { background: #007bff; color: white; }
+        .status-RESOLVED { background: #28a745; color: white; }
+        .status-REJECTED { background: #dc3545; color: white; }
+        
+        .priority-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .priority-URGENT { background: #dc3545; color: white; }
+        .priority-HIGH { background: #fd7e14; color: white; }
+        .priority-MEDIUM { background: #ffc107; color: #333; }
+        .priority-LOW { background: #28a745; color: white; }
+        
+        .btn-manage {
+            background: #1e3c72;
+            color: white;
+            padding: 5px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .alert {
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            table { font-size: 12px; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-nav">
+        <div class="logo">
+            <i class="fas fa-landmark"></i>
+            <span>Giyani Municipality - Admin Portal</span>
+        </div>
+        <div class="nav-links">
+           <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_reports_summary' %}">Reports</a>
+<a href="{% url 'home' %}">Main Site</a>
+<a href="{% url 'logout' %}">Logout</a>
+    </div>
+    
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total }}</div>
+                <div class="stat-label">Total Reports</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.pending }}</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.in_progress }}</div>
+                <div class="stat-label">In Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.resolved }}</div>
+                <div class="stat-label">Resolved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.high_priority }}</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+        </div>
+        
+        <div class="issues-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> All Service Requests</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="PENDING">Pending</button>
+                    <button class="filter-btn" data-filter="IN_PROGRESS">In Progress</button>
+                    <button class="filter-btn" data-filter="RESOLVED">Resolved</button>
+                </div>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table id="issuesTable">
+                    <thead>
+                        <tr><th>ID</th><th>Reporter</th><th>Type</th><th>Location</th><th>Priority</th><th>Status</th><th>Submitted</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for issue in issues %}
+                        <tr data-status="{{ issue.status }}">
+                            <td>#{{ issue.id }}</td>
+                            <td>{{ issue.user.username }}</td>
+                            <td>{{ issue.get_issue_type_display }}</td>
+                            <td>{{ issue.location|truncatechars:30 }}</td>
+                            <td><span class="priority-badge priority-{{ issue.priority }}">{{ issue.get_priority_display }}</span></td>
+                            <td><span class="status-badge status-{{ issue.status }}">{{ issue.get_status_display }}</span></td>
+                            <td>{{ issue.created_at|date:"Y-m-d H:i" }}</td>
+                            <td><a href="{% url 'admin_issue_detail' issue.id %}" class="btn-manage"><i class="fas fa-edit"></i> Manage</a></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="8" style="text-align: center;">No issues reported yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const rows = document.querySelectorAll('#issuesTable tbody tr');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.getAttribute('data-filter');
+                rows.forEach(row => {
+                    if (filter === 'all' || row.getAttribute('data-status') === filter) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
